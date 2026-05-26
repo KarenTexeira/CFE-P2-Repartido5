@@ -1,0 +1,14 @@
+@startuml
+Class Contacto{
+-nombre: String
+-telefono: Int
+-correo: Int
++agregarContacto(String nombre):Etiqueta
++eliminarContacto(String nombre):void
++buscarContacto(String nombre): Contacto
+}
+Class Etiqueta{
+-Nombre: String
+}
+Contacto "1"--"0..*" Etiqueta: Contiene
+@enduml

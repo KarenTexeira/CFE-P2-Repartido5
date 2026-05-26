@@ -1,0 +1,35 @@
+@startuml
+Class Usuario{
+nombre:String
++publicar():void
++comentar():void
++unirseAGrupo():void
++seguirUsuario():void
+}
+
+Class Estudiante extends Usuario {
+}
+Class Docente extends Usuario{
+}
+Class Egresado extends Usuario{
+}
+
+Class Publicacion{
+-contenido:String
++CrearPublicación():void
+}
+
+Class Comentario {
++CrearComentario(): void
+}
+Class Grupo {
+-nombre
++UnirseAGrupo():void
+}
+
+Usuario "0..*"--"0..*" Usuario:seguir
+Usuario "1"--"0..*" Publicacion:publica
+Usuario "1"--"0..*" Comentario: realiza
+Usuario "1"--"0..*" Grupo:participa
+Publicacion "1"--"0..*" Comentario: contiene
+@enduml

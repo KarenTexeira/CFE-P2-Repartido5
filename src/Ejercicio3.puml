@@ -1,0 +1,39 @@
+@startuml
+Class Paciente{
+-nombre: String
+-cedula: String
++SolicitarTurno(): Turno
+}
+
+Class Area {
+-nombre:String
+
+}
+Class Medico {
+-nombre:String
+-matricula:Int
++AtenderPaciente():void
+}
+
+Class Turno{
+-fecha:String
+-hora: String
++ConfirmarTurno(): void
+}
+
+Class Historial{
+-valoracion:String
++AgregarRegistro(): void
+}
+
+Class Anestesista extends Medico{
+}
+Class Cardiologo extends Medico{
+}
+
+Paciente "1"--"1..*" Turno:solicita
+Paciente "1"--"1"Historial:posee
+Area "1"--"0..*" Medico: tiene
+Medico "1"--"1..*" Paciente:atiende
+
+@enduml

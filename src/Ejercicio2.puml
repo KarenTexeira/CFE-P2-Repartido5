@@ -1,0 +1,27 @@
+@startuml
+Class Cliente{
+-nombre: String
++realizarPedido():Pedido
+}
+Class Pedido{
+-numero: Int
++agregarProducto(producto:Producto, cantidad: int):void
++agregarPrecio(Double precio): Producto
++calcularTotal(): Double
+}
+
+Class Producto{
+-nombre: String
+-precio: Double
+-codigo: Int
+}
+
+Class DetallePedido{
+-cantidad: Int
+-subtotal: Double
++calcularSubtotal():Double
+}
+Cliente"1"--"1..*" Pedido:realiza
+Pedido "1"--"1..*" DetallePedido:contiene
+DetallePedido "1"--"1" Producto:corresponde
+@enduml
